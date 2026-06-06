@@ -1,5 +1,6 @@
 import { getPublishedPlaybooks } from '@/lib/payload'
 import { PlaybooksListClient } from './playbooks-list-client'
+import { FeedShell } from '@/components/feed/feed-ui'
 
 export const metadata = {
   title: 'Playbooks',
@@ -10,17 +11,8 @@ export default async function PlaybooksPage() {
   const playbooks = await getPublishedPlaybooks(1)
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="max-w-6xl mx-auto space-y-8">
-        <div className="text-center space-y-4">
-          <h1 className="text-4xl font-bold tracking-tight">Playbooks</h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Step-by-step guides and proven playbooks for solving real-world AI
-            challenges.
-          </p>
-        </div>
-        <PlaybooksListClient playbooks={playbooks} />
-      </div>
-    </div>
+    <FeedShell title="Playbooks" description="Practical workflows formatted as a fast-scanning list.">
+      <PlaybooksListClient playbooks={playbooks} />
+    </FeedShell>
   )
 }

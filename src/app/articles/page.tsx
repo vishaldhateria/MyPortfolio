@@ -1,25 +1,18 @@
-import { getPublishedArticles } from '@/lib/payload'
-import { ArticlesListClient } from './articles-list-client'
+import { FeedShell } from '@/components/feed/feed-ui'
+import { UnifiedFeedClient } from '@/components/feed/unified-feed-client'
+import { getUnifiedFeedEntries } from '@/lib/feed'
 
 export const metadata = {
-  title: 'Articles',
-  description: 'Browse our collection of AI articles for developers and builders.',
+  title: 'Posts',
+  description: 'Browse AI engineering posts, playbooks, prompts, templates, and case studies.',
 }
 
 export default async function ArticlesPage() {
-  const articles = await getPublishedArticles(1)
+  const entries = await getUnifiedFeedEntries()
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="max-w-6xl mx-auto space-y-8">
-        <div className="text-center space-y-4">
-          <h1 className="text-4xl font-bold tracking-tight">Articles</h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            In-depth articles about AI development, best practices, and emerging patterns.
-          </p>
-        </div>
-        <ArticlesListClient articles={articles} />
-      </div>
-    </div>
+    <FeedShell title="Posts" description="AI engineering posts, playbooks, prompts, templates, and case studies.">
+      <UnifiedFeedClient entries={entries} />
+    </FeedShell>
   )
 }
