@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f4f4f5"/>
+  <rect x="90" y="90" width="1020" height="495" rx="32" fill="#ffffff" stroke="#d4d4d8" stroke-width="4"/>
+  <text x="120" y="180" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#18181b">AI Content System</text>
+  <text x="120" y="245" font-family="Arial, sans-serif" font-size="26" fill="#52525b">Editorial, practical, developer-focused resources</text>
+  <g fill="none" stroke="#71717a" stroke-width="6">
+    <path d="M120 350h300M120 405h460M120 460h380"/>
+  </g>
+</svg>
