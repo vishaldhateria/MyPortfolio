@@ -39,6 +39,11 @@ export const Prompts: CollectionConfig = {
       required: true,
     },
     {
+      name: 'coverImage',
+      type: 'upload',
+      relationTo: 'media',
+    },
+    {
       name: 'category',
       type: 'text',
       admin: { position: 'sidebar' },

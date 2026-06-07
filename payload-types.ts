@@ -309,6 +309,7 @@ export interface Prompt {
   slug: string;
   description?: string | null;
   promptText: string;
+  coverImage?: (number | null) | Media;
   category?: string | null;
   tags?:
     | {
@@ -625,6 +626,7 @@ export interface PromptsSelect<T extends boolean = true> {
   slug?: T;
   description?: T;
   promptText?: T;
+  coverImage?: T;
   category?: T;
   tags?:
     | T

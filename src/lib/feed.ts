@@ -58,6 +58,7 @@ export async function getUnifiedFeedEntries(): Promise<UnifiedFeedEntry[]> {
       type: prompt.category || 'Prompt',
       date: prompt.createdAt,
       description: prompt.description || prompt.promptText.slice(0, 145),
+      imageUrl: imageUrl(prompt.coverImage),
       placeholder: 'PR',
       tags: promptTags(prompt),
     })),

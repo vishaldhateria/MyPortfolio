@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getPromptBySlug } from '@/lib/payload'
 import { CopyPromptButton } from './copy-prompt-button'
+import { MediaImage } from '@/components/media-image'
 import type { Metadata } from 'next'
 
 type Props = {
@@ -22,6 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: prompt.title,
       description: prompt.description || `AI prompt: ${prompt.title}`,
+      ...(prompt.coverImage &&
+        typeof prompt.coverImage === 'object' &&
+        prompt.coverImage.url && {
+          images: [{ url: prompt.coverImage.url }],
+        }),
     },
   }
 }
@@ -33,6 +39,9 @@ export default async function PromptDetailPage({ params }: Props) {
   if (!prompt) {
     notFound()
   }
+
+  const coverUrl =
+    prompt.coverImage && typeof prompt.coverImage === 'object' ? prompt.coverImage.url : null
 
   return (
     <div className="aihero-page">
@@ -57,6 +66,12 @@ export default async function PromptDetailPage({ params }: Props) {
           </div>
         )}
       </div>
+
+      {coverUrl && (
+        <div className="detail-cover">
+          <MediaImage src={coverUrl} alt={prompt.title} priority />
+        </div>
+      )}
 
       <div className="detail-section">
         <div className="detail-section-header">Prompt</div>

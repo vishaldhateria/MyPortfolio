@@ -54,6 +54,15 @@ async function ensureOne<T>(
   return create()
 }
 
+const ensureMedia = (payload: Payload, alt: string, filename: string) =>
+  ensureOne(payload, 'media', { alt: { equals: alt } }, () =>
+    payload.create({
+      collection: 'media',
+      data: { alt },
+      filePath: path.resolve(`scripts/seed-assets/${filename}`),
+    }),
+  )
+
 async function run() {
   const { default: configPromise } = await import('../payload.config')
   const payload = await getPayload({ config: await configPromise })
@@ -65,13 +74,11 @@ async function run() {
     }),
   )
 
-  const cover = await ensureOne(payload, 'media', { alt: { equals: 'Seed cover image' } }, () =>
-    payload.create({
-      collection: 'media',
-      data: { alt: 'Seed cover image' },
-      filePath: path.resolve('scripts/seed-assets/cover.svg'),
-    }),
-  )
+  const articleCover = await ensureMedia(payload, 'Article workflow cover image', 'article-cover.svg')
+  const playbookCover = await ensureMedia(payload, 'Playbook engine cover image', 'playbook-cover.svg')
+  const promptCover = await ensureMedia(payload, 'Prompt editor cover image', 'prompt-cover.svg')
+  const templateCover = await ensureMedia(payload, 'Template launch brief cover image', 'template-cover.svg')
+  const caseStudyCover = await ensureMedia(payload, 'Case study system cover image', 'case-study-cover.svg')
 
   const templatePath = path.resolve('scripts/seed-assets/template.txt')
   const templateFile = await ensureOne(payload, 'files', { filename: { equals: 'template.txt' } }, () =>
@@ -97,7 +104,7 @@ async function run() {
           title: `AI Workflow ${status}`,
           slug: `ai-workflow-${status}`,
           excerpt: 'A practical workflow for turning rough AI ideas into reliable shipped content.',
-          coverImage: cover.id,
+          coverImage: articleCover.id,
           content: richText('Start with a small problem, write the ideal output, then turn the workflow into a repeatable prompt and review loop.'),
           category: 'Workflow',
           tags: [{ tag: 'AI' }, { tag: 'Process' }],
@@ -119,8 +126,8 @@ async function run() {
           steps: [{ step: 'Collect source material' }, { step: 'Draft with constraints' }, { step: 'Review and publish' }],
           toolsUsed: [{ tool: 'Payload CMS' }, { tool: 'Next.js' }],
           examplePrompt: 'Turn these notes into a developer-focused article outline with examples and a verification checklist.',
-          coverImage: cover.id,
-          diagramImage: cover.id,
+          coverImage: playbookCover.id,
+          diagramImage: playbookCover.id,
           resourceLink: 'https://example.com/resource',
           status,
         },
@@ -135,6 +142,7 @@ async function run() {
           slug: `technical-editor-${status}`,
           description: 'Rewrite technical notes into a concise, accurate article section.',
           promptText: 'Act as a technical editor. Preserve facts, remove fluff, and return a clear section with examples.',
+          coverImage: promptCover.id,
           category: 'Writing',
           tags: [{ tag: 'Editing' }, { tag: 'Prompt' }],
           status,
@@ -149,7 +157,7 @@ async function run() {
           title: `Launch Brief ${status}`,
           slug: `launch-brief-${status}`,
           description: 'A compact launch brief template for AI product/content experiments.',
-          coverImage: cover.id,
+          coverImage: templateCover.id,
           file: templateFile.id,
           downloadButtonLabel: 'Download Brief',
           loginRequired: status === 'draft',
@@ -168,8 +176,8 @@ async function run() {
           solution: richText('A Payload-backed CMS lets the editor publish articles, prompts, templates, and case studies independently.'),
           techStack: [{ tech: 'Next.js' }, { tech: 'Payload' }, { tech: 'PostgreSQL' }],
           impact: richText('Content updates move from code deployments to admin-controlled publishing.'),
-          screenshots: [{ screenshot: cover.id }],
-          coverImage: cover.id,
+          screenshots: [{ screenshot: caseStudyCover.id }],
+          coverImage: caseStudyCover.id,
           status,
         },
       }),
@@ -192,7 +200,9 @@ async function run() {
   payload.logger.info(`Seed complete. Admin: ${adminEmail} / ${adminPassword}`)
 }
 
-run().catch((error: unknown) => {
-  console.dir(error, { depth: 10 })
-  process.exit(1)
-})
+run()
+  .then(() => process.exit(0))
+  .catch((error: unknown) => {
+    console.dir(error, { depth: 10 })
+    process.exit(1)
+  })
