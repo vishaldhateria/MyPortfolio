@@ -6,9 +6,15 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
-  // Allow images from Payload's local API and Vercel Blob storage.
   images: {
     remotePatterns: [
+      // Local Payload uploads in development
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        pathname: '/**',
+      },
+      // Vercel Blob storage in production
       {
         protocol: 'https',
         hostname: '**.blob.vercel-storage.com',
