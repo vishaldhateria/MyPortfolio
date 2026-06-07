@@ -47,27 +47,25 @@ export async function ContentStatsWidget({ req }: WidgetServerProps) {
   )
 
   return (
-    <section style={{ border: '1px solid var(--theme-elevation-150)', borderRadius: 8, padding: 24 }}>
-      <div style={{ marginBottom: 16 }}>
-        <h2 style={{ margin: 0 }}>Content overview</h2>
-        <p style={{ margin: '4px 0 0', color: 'var(--theme-elevation-600)' }}>
-          Counts for published content, drafts, and lead pipeline status.
-        </p>
+    <section className="payload-admin-stats">
+      <div className="payload-admin-stats__head">
+        <h2>Content overview</h2>
+        <p>Counts for published content, drafts, and lead pipeline status.</p>
       </div>
-      <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
+      <div className="payload-admin-stats__grid">
         {stats.map((item) => (
-          <article key={item.slug} style={{ border: '1px solid var(--theme-elevation-100)', borderRadius: 6, padding: 16 }}>
-            <div style={{ color: 'var(--theme-elevation-600)', fontSize: 13 }}>{item.label}</div>
-            <strong style={{ display: 'block', fontSize: 28, lineHeight: 1.2 }}>{item.total}</strong>
+          <article className="payload-admin-stat-card" key={item.slug}>
+            <span>{item.label}</span>
+            <strong>{item.total}</strong>
             {item.published !== null && item.draft !== null ? (
-              <div style={{ color: 'var(--theme-elevation-600)', fontSize: 13 }}>
+              <small>
                 {item.published} published / {item.draft} drafts
-              </div>
+              </small>
             ) : null}
           </article>
         ))}
       </div>
-      <div style={{ marginTop: 16, color: 'var(--theme-elevation-600)', fontSize: 13 }}>
+      <div className="payload-admin-stats__lead">
         Leads: {leadBreakdown.map((entry) => `${entry.status}: ${entry.total}`).join(' · ')}
       </div>
     </section>

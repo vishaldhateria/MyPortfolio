@@ -1,3 +1,4 @@
+import './admin-theme.css'
 import configPromise from '../../../payload.config'
 import { handleServerFunctions, RootLayout } from '@payloadcms/next/layouts'
 import { importMap } from './admin/importMap.js'
