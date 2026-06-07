@@ -1,6 +1,13 @@
 import type React from 'react'
 import Link from 'next/link'
-import { Search, SlidersHorizontal, Rss, LayoutList, Network, MoreHorizontal } from 'lucide-react'
+import {
+  ChevronDown,
+  LayoutList,
+  MoreHorizontal,
+  Network,
+  Rss,
+  Search,
+} from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { MediaImage } from '@/components/media-image'
 
@@ -14,10 +21,10 @@ export function FeedShell({ title, description, children }: FeedShellProps) {
   return (
     <div className="feed-shell">
       {(title || description) && (
-        <section className="feed-intro">
+        <div className="sr-only">
           {title && <h1>{title}</h1>}
           {description && <p>{description}</p>}
-        </section>
+        </div>
       )}
       {children}
     </div>
@@ -30,7 +37,6 @@ type FeedToolbarProps = {
   placeholder?: string
   typeLabel?: string
   sortLabel?: string
-  rssHref?: string
   rightSlot?: React.ReactNode
 }
 
@@ -40,13 +46,12 @@ export function FeedToolbar({
   placeholder = 'Search...',
   typeLabel = 'Type...',
   sortLabel = 'Newest first',
-  rssHref = '/rss.xml',
   rightSlot,
 }: FeedToolbarProps) {
   return (
-    <div className="feed-toolbar">
+    <div className="feed-toolbar" aria-label="Post filters">
       <label className="feed-search">
-        <Search aria-hidden="true" size={13} />
+        <Search aria-hidden="true" size={16} />
         <input
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
@@ -54,24 +59,24 @@ export function FeedToolbar({
         />
       </label>
       <button className="feed-select" type="button">
-        {typeLabel}
-        <SlidersHorizontal aria-hidden="true" size={12} />
+        <span>{typeLabel}</span>
+        <ChevronDown aria-hidden="true" size={15} />
       </button>
       <button className="feed-select" type="button">
-        {sortLabel}
-        <SlidersHorizontal aria-hidden="true" size={12} />
+        <span>{sortLabel}</span>
+        <ChevronDown aria-hidden="true" size={15} />
       </button>
       <div className="feed-view-toggle" aria-label="View controls">
         <button type="button" aria-label="List view">
-          <LayoutList size={13} />
+          <LayoutList size={16} />
         </button>
         <button type="button" aria-label="Graph view">
-          <Network size={13} />
+          <Network size={16} />
         </button>
       </div>
-      <Link className="feed-rss" href={rssHref}>
-        <Rss size={12} />
-        RSS
+      <Link className="feed-rss" href="/api/articles" aria-label="RSS feed">
+        <Rss size={15} />
+        <span>RSS</span>
       </Link>
       {rightSlot}
     </div>
@@ -100,22 +105,26 @@ export function FeedItem({
   children,
 }: FeedItemProps) {
   return (
-    <li>
-      <Link className="feed-item" href={href}>
-        <div className={cn('feed-thumb', !imageUrl && 'feed-thumb-placeholder')}>
-          {imageUrl ? (
-            <MediaImage src={imageUrl} alt={imageAlt || title} />
-          ) : (
-            <span>{placeholder || title.slice(0, 2).toUpperCase()}</span>
-          )}
-        </div>
-        <div className="feed-copy">
-          <p className="feed-eyebrow">{eyebrow}</p>
-          <h3>{title}</h3>
-          {description && <p className="feed-description">{description}</p>}
-          {children}
-        </div>
-        <MoreHorizontal className="feed-more" aria-hidden="true" size={15} />
+    <li className="feed-list-item">
+      <Link className="feed-item group" href={href}>
+        <span className="feed-hover-gradient" aria-hidden="true" />
+        <span className="feed-hover-bg" aria-hidden="true" />
+        <span className="feed-item-inner">
+          <span className={cn('feed-thumb', !imageUrl && 'feed-thumb-placeholder')}>
+            {imageUrl ? (
+              <MediaImage src={imageUrl} alt={imageAlt || title} />
+            ) : (
+              <span>{placeholder || title.slice(0, 2).toUpperCase()}</span>
+            )}
+          </span>
+          <span className="feed-copy">
+            <span className="feed-eyebrow">{eyebrow}</span>
+            <span className="feed-title">{title}</span>
+            {description && <span className="feed-description">{description}</span>}
+            {children}
+          </span>
+          <MoreHorizontal className="feed-more" aria-hidden="true" size={20} />
+        </span>
       </Link>
     </li>
   )

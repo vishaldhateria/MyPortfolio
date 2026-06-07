@@ -1,8 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Check, Copy } from 'lucide-react'
 import { toast } from 'sonner'
 
 export function CopyPromptButton({ promptText }: { promptText: string }) {
@@ -20,18 +18,12 @@ export function CopyPromptButton({ promptText }: { promptText: string }) {
   }
 
   return (
-    <Button onClick={handleCopy} size="lg">
-      {copied ? (
-        <>
-          <Check className="h-4 w-4 mr-2" />
-          Copied
-        </>
-      ) : (
-        <>
-          <Copy className="h-4 w-4 mr-2" />
-          Copy Prompt
-        </>
-      )}
-    </Button>
+    <button
+      type="button"
+      onClick={handleCopy}
+      className="detail-btn detail-btn-primary"
+    >
+      {copied ? '✓ Copied' : 'Copy Prompt'}
+    </button>
   )
 }

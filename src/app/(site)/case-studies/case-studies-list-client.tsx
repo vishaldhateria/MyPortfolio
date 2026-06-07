@@ -1,9 +1,16 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import type { CaseStudy } from '../../../payload-types'
+import type { CaseStudy } from '../../../../payload-types'
 import { FeedItem, FeedToolbar, EmptyFeed } from '@/components/feed/feed-ui'
 import { lexicalToPlainText } from '@/lib/rich-text'
+
+const formatDate = (dateStr: string) =>
+  new Date(dateStr).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  })
 
 type Props = {
   caseStudies: CaseStudy[]
@@ -41,7 +48,7 @@ export function CaseStudiesListClient({ caseStudies }: Props) {
                 key={caseStudy.id}
                 href={`/case-studies/${caseStudy.slug}`}
                 title={caseStudy.projectName}
-                eyebrow="Case study · Impact"
+                eyebrow={`Case Study · ${formatDate(caseStudy.createdAt)}`}
                 description={lexicalToPlainText(caseStudy.impact).slice(0, 150)}
                 imageUrl={coverUrl(caseStudy)}
                 placeholder="CS"

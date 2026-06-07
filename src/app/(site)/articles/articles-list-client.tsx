@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import type { Article } from '../../../payload-types'
+import type { Article } from '../../../../payload-types'
 import { FeedItem, FeedToolbar, EmptyFeed } from '@/components/feed/feed-ui'
 import { getExcerpt, lexicalToPlainText } from '@/lib/rich-text'
 

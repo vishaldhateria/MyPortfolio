@@ -1,9 +1,16 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import type { Playbook } from '../../../payload-types'
+import type { Playbook } from '../../../../payload-types'
 import { FeedItem, FeedToolbar, EmptyFeed } from '@/components/feed/feed-ui'
 import { lexicalToPlainText } from '@/lib/rich-text'
+
+const formatDate = (dateStr: string) =>
+  new Date(dateStr).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  })
 
 type Props = {
   playbooks: Playbook[]
@@ -42,7 +49,7 @@ export function PlaybooksListClient({ playbooks }: Props) {
                 key={playbook.id}
                 href={`/playbooks/${playbook.slug}`}
                 title={playbook.title}
-                eyebrow="Playbook · Newest first"
+                eyebrow={`Playbook · ${formatDate(playbook.createdAt)}`}
                 description={description}
                 imageUrl={coverUrl(playbook)}
                 placeholder="PB"

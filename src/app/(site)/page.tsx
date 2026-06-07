@@ -6,7 +6,7 @@ export default async function Home() {
   const entries = await getUnifiedFeedEntries()
 
   return (
-    <FeedShell title="Posts" description="AI engineering posts, playbooks, prompts, templates, and case studies.">
+    <FeedShell title="Posts" description="AI engineering posts and resources.">
       <UnifiedFeedClient entries={entries} />
     </FeedShell>
   )

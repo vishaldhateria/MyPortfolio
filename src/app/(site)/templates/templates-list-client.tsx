@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import type { Template } from '../../../payload-types'
+import type { Template } from '../../../../payload-types'
 import { FeedItem, FeedToolbar, EmptyFeed } from '@/components/feed/feed-ui'
 
 type Props = {
