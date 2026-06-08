@@ -28,22 +28,42 @@ const formatDate = (dateStr: string) =>
 
 export function UnifiedFeedClient({ entries }: Props) {
   const [search, setSearch] = useState('')
+  const [type, setType] = useState('all')
+  const [sort, setSort] = useState('newest')
+
+  const types = useMemo(() => Array.from(new Set(entries.map((entry) => entry.type))).sort(), [entries])
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
-    if (!q) return entries
-    return entries.filter(
-      (entry) =>
+    const result = entries.filter((entry) => {
+      const matchesSearch =
+        !q ||
         entry.title.toLowerCase().includes(q) ||
         entry.description?.toLowerCase().includes(q) ||
         entry.type.toLowerCase().includes(q) ||
-        entry.tags?.some((tag) => tag.toLowerCase().includes(q)),
-    )
-  }, [entries, search])
+        entry.tags?.some((tag) => tag.toLowerCase().includes(q))
+      const matchesType = type === 'all' || entry.type === type
+      return matchesSearch && matchesType
+    })
+
+    return [...result].sort((a, b) => {
+      if (sort === 'oldest') return new Date(a.date).getTime() - new Date(b.date).getTime()
+      if (sort === 'az') return a.title.localeCompare(b.title)
+      return new Date(b.date).getTime() - new Date(a.date).getTime()
+    })
+  }, [entries, search, sort, type])
 
   return (
     <>
-      <FeedToolbar search={search} onSearchChange={setSearch} placeholder="Search..." />
+      <FeedToolbar
+        search={search}
+        onSearchChange={setSearch}
+        type={type}
+        onTypeChange={setType}
+        sort={sort}
+        onSortChange={setSort}
+        types={types}
+      />
       {filtered.length === 0 ? (
         <EmptyFeed message="No posts match that search." />
       ) : (
